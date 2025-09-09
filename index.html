@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USA – Earth Processes Project</title>
+  <meta name="description" content="Student website covering earth processes for the USA." />
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827; /* gray-900 */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --brand:#60a5fa; /* blue-400 */
+      --brand-2:#22d3ee; /* cyan-400 */
+      --accent:#34d399; /* emerald-400 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;line-height:1.6;background:linear-gradient(180deg,#0b1223, #0f172a);color:var(--text)}
+    a{color:var(--brand)}
+    img{max-width:100%;height:auto;border-radius:1rem}
+    .container{width:min(1100px,92vw);margin-inline:auto}
+    .nav{position:sticky;top:0;z-index:40;background:rgba(2,6,23,.7);backdrop-filter:blur(10px);border-bottom:1px solid #1f2937}
+    .nav-inner{display:flex;align-items:center;gap:.75rem;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:700;letter-spacing:.2px}
+    .badge{font-size:.75rem;padding:.15rem .5rem;border-radius:999px;border:1px solid #1f2937;color:var(--muted)}
+    .spacer{flex:1}
+    .nav a{color:var(--text);text-decoration:none;opacity:.9}
+    .tabs{display:flex;flex-wrap:wrap;gap:.35rem}
+    .tab{padding:.5rem .7rem;border-radius:.8rem;border:1px solid #1f2937;background:#0b1223;cursor:pointer;transition:.2s}
+    .tab:hover{border-color:#374151}
+    .tab.active{background:linear-gradient(90deg,rgba(96,165,250,.15),rgba(34,211,238,.15));border-color:#334155}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:1.2rem;align-items:center;padding:2rem 0}
+    .card{background:radial-gradient(80% 80% at 80% 0%,rgba(96,165,250,.1),transparent 60%), #0b1223;border:1px solid #1f2937;border-radius:1.2rem;padding:1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    h1{font-size:clamp(1.8rem,2.8vw,2.6rem);line-height:1.15;margin:0}
+    h2{font-size:clamp(1.3rem,2vw,1.7rem);margin:.2rem 0 1rem}
+    h3{font-size:1.05rem;margin:1rem 0 .4rem;color:var(--muted)}
+    .grid{display:grid;gap:1rem}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:640px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+    .pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .6rem;border-radius:999px;background:#0b1223;border:1px solid #1f2937;color:var(--muted);font-size:.8rem}
+    .footer{padding:2rem 0;color:var(--muted);text-align:center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* simple show/hide routing */
+    section[data-route]{display:none}
+    section[data-route].active{display:block}
+    .media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    @media(max-width:900px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.media-grid{grid-template-columns:1fr}}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;background:#0b1223;border:1px solid #1f2937;border-bottom-width:3px;padding:.15rem .4rem;border-radius:.5rem}
+    .callout{border:1px dashed #334155;padding:.9rem;border-radius:1rem;background:#0b1223}
+    .list-apa{list-style:decimal;padding-left:1.2rem}
+    .list-apa li{margin:.4rem 0}
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span>🌍 <span id="brandCountry">USA</span></span>
+        <span class="badge">Earth Processes Project</span>
+      </div>
+      <div class="spacer"></div>
+      <nav class="tabs" aria-label="Main">
+        <button class="tab" data-link="#/home">Home</button>
+        <button class="tab" data-link="#/about">About</button>
+        <button class="tab" data-link="#/maps">Maps & Location</button>
+        <button class="tab" data-link="#/tectonics">Plate Tectonics</button>
+        <button class="tab" data-link="#/weathering">Weathering & Erosion</button>
+        <button class="tab" data-link="#/fluvial">Fluvial & Coasts</button>
+        <button class="tab" data-link="#/climate">Climate & Biomes</button>
+        <button class="tab" data-link="#/references">References</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" style="padding:1.2rem 0 3rem">
+
+    <!-- HOME -->
+    <section data-route="#/home" class="active">
+      <div class="hero">
+        <div class="card">
+          <h1><span id="country">USA</span>: Historical, Cultural & Economic Snapshot</h1>
+          <p style="color:var(--muted)">Replace this paragraph with a short orientation to the USA (who, where, why it matters). Add 3–5 bulleted facts below.</p>
+          <ul>
+            <li>• Capital: <em>Washington, D.C.</em></li>
+            <li>• Population: <em>~333 million</em></li>
+            <li>• Languages: <em>English (de facto), Spanish widely spoken</em></li>
+            <li>• Currency & Key Industries: <em>US Dollar; technology, finance, energy, agriculture</em></li>
+          </ul>
+          <div style="margin-top:.8rem" class="pill">Tip: You can drag images or paste video links into the media grid on each page.</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Representative landscape of the USA" />
+          <p style="margin:.6rem 0 0;color:var(--muted)">Replace the image URL with a photo that represents the USA (cityscape, landscape, people, or cultural landmark).</p>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h2>Quick Map</h2>
+          <p class="muted">Embed a map (e.g., Google My Maps share link or static map image).</p>
+          <div class="callout">Paste an <span class="kbd">&lt;iframe&gt;</span> here.</div>
+        </div>
+        <div class="card">
+          <h2>Key Timeline</h2>
+          <p>Add 5–7 milestones (founding, independence, major events, recent developments).</p>
+        </div>
+        <div class="card">
+          <h2>By the Numbers</h2>
+          <p>Add one small chart or stats list (GDP, area, high point, coastline length, etc.).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section data-route="#/about">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Your Connection</h2>
+          <p>Briefly describe your ties to <strong id="aboutCountry">USA</strong> (family, mission/service, study, travel, heritage, language, media, etc.).</p>
+          <h3>One physical‑geography fact</h3>
+          <p>What is one interesting feature (mountain range, trench, rift, river system, desert, glaciated area, biodiversity hotspot)? Why does it matter?</p>
+        </div>
+        <div class="card">
+          <h2>Faith & Earth</h2>
+          <blockquote class="callout" cite="Alma 30:44">
+            Alma 30:44 — “all things denote there is a God … the earth … its motion … and all the planets … do witness that there is a Supreme Creator.”
+          </blockquote>
+          <p>In your own words: How does Earth testify of a Supreme Being and Creator? Keep it thoughtful, respectful, and concise.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h2>Media</h2>
+        <div class="media-grid">
+          <div>
+            <img src="https://images.unsplash.com/photo-1508264165352-258a6cdaab5d?q=80&w=1200&auto=format&fit=crop" alt="Cultural scene placeholder" />
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1565084888279-aca607ecce5a?q=80&w=1200&auto=format&fit=crop" alt="Landscape placeholder" />
+          </div>
+          <div>
+            <div class="callout">Paste a short personal video link or relevant documentary clip here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPS / LOCATION / CARTOGRAPHERS -->
+    <section data-route="#/maps">
+      <div class="card">
+        <h2>Maps, Location, and Cartographers</h2>
+        <p>Placeholder for this week’s research. Suggested sub‑sections:</p>
+        <ul>
+          <li>• Absolute & relative location</li>
+          <li>• Political vs. physical maps</li>
+          <li>• Notable cartographers / mapping history</li>
+          <li>• Satellite imagery (add links or embeds)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Media</h3>
+        <div class="media-grid">
+          <div class="callout">Map image or <span class="kbd">&lt;iframe&gt;</span></div>
+          <div class="callout">Satellite image (with caption)</div>
+          <div class="callout">Short notes or a chart</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE TECTONICS / EARTHQUAKES / VOLCANOES -->
+    <section data-route="#/tectonics">
+      <div class="card">
+        <h2>Plate Tectonics, Earthquakes, and Volcanoes</h2>
+        <p>Placeholder headings:</p>
+        <ul>
+          <li>• Plate setting (boundaries, rates, notable faults)</li>
+          <li>• Earthquake history & hazards</li>
+          <li>• Volcanoes (types, eruptions, monitoring)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Media</h3>
+        <div class="media-grid">
+          <div class="callout">Tectonic map / cross‑section</div>
+          <div class="callout">Seismicity graph or table</div>
+          <div class="callout">Volcano gallery or video</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEATHERING / MASS WASTING / EROSION -->
+    <section data-route="#/weathering">
+      <div class="card">
+        <h2>Weathering, Mass Wasting, and Erosion</h2>
+        <p>Placeholder headings:</p>
+        <ul>
+          <li>• Dominant weathering processes</li>
+          <li>• Slope stability & landslides</li>
+          <li>• River & wind erosion patterns</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Media</h3>
+        <div class="media-grid">
+          <div class="callout">Before/after image pair</div>
+          <div class="callout">Annotated diagram</div>
+          <div class="callout">Link to case study</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUVIAL / OCEANS / COASTLINES -->
+    <section data-route="#/fluvial">
+      <div class="card">
+        <h2>Fluvial Processes, Oceans, and Coastlines</h2>
+        <p>Placeholder headings:</p>
+        <ul>
+          <li>• Major rivers & drainage basins</li>
+          <li>• Ocean currents & upwelling</li>
+          <li>• Coastal landforms & hazards</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Media</h3>
+        <div class="media-grid">
+          <div class="callout">River map or hydrograph</div>
+          <div class="callout">Sea‑surface temp graphic</div>
+          <div class="callout">Coastline photo/video</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIMATE CONTROLS / BIOMES / CLIMATE CHANGE -->
+    <section data-route="#/climate">
+      <div class="card">
+        <h2>Climate Controls, Biomes, and Climate Change</h2>
+        <p>Placeholder headings:</p>
+        <ul>
+          <li>• Latitude, elevation, continentality, ocean influence</li>
+          <li>• Köppen climate types & biome map</li>
+          <li>• Observed trends & projections (with sources)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Media</h3>
+        <div class="media-grid">
+          <div class="callout">Climate graph (temp/precip)</div>
+          <div class="callout">Biome illustration</div>
+          <div class="callout">Brief explainer video</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section data-route="#/references">
+      <div class="card">
+        <h2>References (APA, Alphabetized)</h2>
+        <p>Replace the examples with your own. Use hanging indents and DOIs/URLs as appropriate.</p>
+        <ol class="list-apa">
+          <li>Author, A. A., & Author, B. B. (Year). <em>Title of the article</em>. <em>Journal Name, volume</em>(issue), pages. https://doi.org/xxxxx</li>
+          <li>Organization Name. (Year). <em>Title of report</em>. Publisher. URL</li>
+          <li>Author, C.
